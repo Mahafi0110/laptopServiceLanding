@@ -21,7 +21,7 @@ export default function Reviews() {
   ];
 
   return (
-    <section id="reviews" className="relative section-pad bg-navy-900/50">
+    <section id="reviews" className="relative section-pad bg-[#18323a]">
       <div className="absolute inset-0 grid-bg opacity-20" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -30,6 +30,7 @@ export default function Reviews() {
           title="What Our"
           highlight="Customers Say"
           description="Real stories from real people who trusted us with their devices. 4.9-star average across 2,000+ verified reviews."
+          dark
         />
 
         {/* Rating summary */}
@@ -41,13 +42,13 @@ export default function Reviews() {
           className="mt-10 flex items-center justify-center gap-8"
         >
           <div className="text-center">
-            <div className="text-5xl font-bold text-white font-mono">4.9</div>
+            <div className="font-mono text-5xl font-bold text-[#f5fffc]">4.9</div>
             <div className="flex items-center justify-center gap-0.5 mt-1">
               {[...Array(5)].map((_, i) => (
                 <Star key={i} className="w-4 h-4 fill-cyan-400 text-cyan-400" />
               ))}
             </div>
-            <div className="text-xs text-slate-400 mt-1">2,000+ reviews</div>
+            <div className="mt-1 text-xs text-[#a9c8c0]">2,000+ reviews</div>
           </div>
         </motion.div>
 
@@ -88,7 +89,7 @@ export default function Reviews() {
                       <div className="text-sm font-semibold text-white">{review.name}</div>
                       <div className="text-xs text-slate-400">{review.role}</div>
                     </div>
-                    <div className="ml-auto text-[10px] px-2 py-1 rounded-md bg-navy-800/60 border border-cyan-400/10 text-slate-400 font-mono">
+                    <div className="ml-auto text-[10px] px-2 py-1 rounded-md bg-navy-800/60 border border-cyan-400/10 text-[#ffffff] font-mono">
                       {review.device}
                     </div>
                   </div>
@@ -101,7 +102,7 @@ export default function Reviews() {
           <div className="flex items-center justify-center gap-3 mt-8">
             <button
               onClick={() => paginate(-1)}
-              className="w-10 h-10 rounded-full glass border border-cyan-400/20 flex items-center justify-center text-slate-300 hover:text-cyan-300 hover:border-cyan-400/50 transition-colors"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-cyan-400/20 text-[#b8f3df] transition-colors hover:border-cyan-400/50 hover:text-cyan-300 glass"
               aria-label="Previous reviews"
             >
               <ChevronLeft className="w-5 h-5" />
@@ -123,7 +124,7 @@ export default function Reviews() {
             </div>
             <button
               onClick={() => paginate(1)}
-              className="w-10 h-10 rounded-full glass border border-cyan-400/20 flex items-center justify-center text-slate-300 hover:text-cyan-300 hover:border-cyan-400/50 transition-colors"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-cyan-400/20 text-[#b8f3df] transition-colors hover:border-cyan-400/50 hover:text-cyan-300 glass"
               aria-label="Next reviews"
             >
               <ChevronRight className="w-5 h-5" />

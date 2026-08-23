@@ -24,6 +24,7 @@ export interface Service {
   title: string;
   description: string;
   icon: LucideIcon;
+  image: string;
   features: string[];
 }
 
@@ -33,6 +34,7 @@ export const services: Service[] = [
     title: 'Laptop Repair',
     description: 'Expert diagnostics and fixes for all laptop brands — logic boards, keyboards, hinges, and more.',
     icon: Laptop,
+    image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=80',
     features: ['All brands', 'Logic board level', 'Same-day service'],
   },
   {
@@ -40,6 +42,7 @@ export const services: Service[] = [
     title: 'Desktop Repair',
     description: 'Full tower and small-form-factor desktop troubleshooting, component replacement, and tune-ups.',
     icon: Monitor,
+    image: 'https://images.unsplash.com/photo-1587831990711-23ca6441447b?auto=format&fit=crop&w=900&q=80',
     features: ['Component swap', 'POST diagnostics', 'Thermal tuning'],
   },
   {
@@ -47,6 +50,7 @@ export const services: Service[] = [
     title: 'Screen Replacement',
     description: 'Cracked, flickering, or dead-pixel displays replaced with OEM-grade panels and calibrated.',
     icon: Smartphone,
+    image: 'https://images.unsplash.com/photo-1585790050230-5dd28404ccb9?auto=format&fit=crop&w=900&q=80',
     features: ['OEM panels', 'Touch digitizer', 'Color calibration'],
   },
   {
@@ -54,6 +58,7 @@ export const services: Service[] = [
     title: 'Battery Service',
     description: 'Swollen or dying batteries replaced with genuine cells, plus power circuit diagnostics.',
     icon: BatteryCharging,
+    image: 'https://images.unsplash.com/photo-1625842268584-8f3296236761?auto=format&fit=crop&w=900&q=80',
     features: ['Genuine cells', 'Power circuit test', 'Cycle health check'],
   },
   {
@@ -61,6 +66,7 @@ export const services: Service[] = [
     title: 'OS Installation',
     description: 'Clean Windows, macOS, or Linux installs with drivers, updates, and data migration included.',
     icon: Terminal,
+    image: 'https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=900&q=80',
     features: ['Windows / macOS / Linux', 'Driver setup', 'Data migration'],
   },
   {
@@ -68,6 +74,7 @@ export const services: Service[] = [
     title: 'Virus & Malware Removal',
     description: 'Deep-scan malware removal, rootkit elimination, and real-time protection setup.',
     icon: ShieldCheck,
+    image: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=900&q=80',
     features: ['Rootkit removal', 'Zero-day cleanup', 'Protection setup'],
   },
   {
@@ -75,6 +82,7 @@ export const services: Service[] = [
     title: 'Data Recovery',
     description: 'Recover lost files from failed drives, corrupted partitions, and even water-damaged devices.',
     icon: HardDriveDownload,
+    image: 'https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=900&q=80',
     features: ['Physical recovery', 'Partition repair', 'Encrypted drives'],
   },
   {
@@ -82,6 +90,7 @@ export const services: Service[] = [
     title: 'Hardware Upgrade',
     description: 'RAM, SSD, and GPU upgrades to breathe new life into aging machines with real benchmarks.',
     icon: Cpu,
+    image: 'https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=900&q=80',
     features: ['SSD migration', 'RAM expansion', 'GPU install'],
   },
   {
@@ -89,6 +98,7 @@ export const services: Service[] = [
     title: 'Network Issues',
     description: 'Wi-Fi drops, slow speeds, and connectivity problems solved — routers, NICs, and drivers.',
     icon: Wifi,
+    image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80',
     features: ['Wi-Fi optimization', 'Driver fixes', 'Router config'],
   },
 ];

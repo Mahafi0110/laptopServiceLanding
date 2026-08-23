@@ -38,6 +38,15 @@ export default function Services() {
               <div className="absolute -top-20 -right-20 w-40 h-40 bg-cyan-400/0 group-hover:bg-cyan-400/10 blur-3xl transition-all duration-500" />
 
               <div className="relative">
+                <div className="relative -mx-6 -mt-6 mb-5 h-44 overflow-hidden rounded-t-2xl">
+                  <img
+                    src={service.image}
+                    alt={`${service.title} service`}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/10 to-transparent" />
+                </div>
+
                 {/* Icon */}
                 <div className="relative w-14 h-14 rounded-xl bg-navy-800 border border-cyan-400/20 flex items-center justify-center mb-5 group-hover:border-cyan-400/50 transition-colors">
                   <div className="absolute inset-0 rounded-xl bg-cyan-400/0 group-hover:bg-cyan-400/10 transition-all duration-300" />

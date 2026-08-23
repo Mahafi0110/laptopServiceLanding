@@ -26,8 +26,8 @@ export default function Navbar() {
       { rootMargin: '-40% 0px -55% 0px' }
     );
     navLinks.forEach((link) => {
-      const el = document.querySelector(link.href);
-      if (el) observer.observe(el);
+      const element = document.querySelector(link.href);
+      if (element) observer.observe(element);
     });
     return () => observer.disconnect();
   }, []);
@@ -37,50 +37,42 @@ export default function Navbar() {
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: easeOut }}
-      className="fixed top-0 left-0 right-0 z-50"
+      className="fixed left-0 right-0 top-0 z-50"
     >
-      <div
-        className={`transition-all duration-500 ${
-          scrolled ? 'glass-strong shadow-lg shadow-black/30' : 'bg-transparent'
-        }`}
-      >
-        <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 lg:h-20">
-            {/* Logo */}
+      <div className={`transition-all duration-500 ${scrolled ? 'glass-strong shadow-lg shadow-black/30' : 'bg-transparent'}`}>
+        <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex h-16 items-center justify-between lg:h-20">
             <MA
               href="#hero"
-              className="flex items-center gap-2.5 group"
+              className="group flex items-center gap-2.5"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
             >
               <div className="relative">
-                <div className="absolute inset-0 bg-cyan-400/30 blur-md group-hover:bg-cyan-400/50 transition-all" />
-                <div className="relative w-9 h-9 rounded-lg bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center">
-                  <Cpu className="w-5 h-5 text-navy-950" strokeWidth={2.5} />
+                <div className="absolute inset-0 bg-cyan-400/30 blur-md transition-all group-hover:bg-cyan-400/50" />
+                <div className="relative flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-cyan-400 to-blue-500">
+                  <Cpu className="h-5 w-5 text-navy-950" strokeWidth={2.5} />
                 </div>
               </div>
-              <span className="text-lg font-bold text-white tracking-tight">
+              <span className="text-lg font-bold tracking-tight text-white">
                 TechFix<span className="text-cyan-400">Pro</span>
               </span>
             </MA>
 
-            {/* Desktop nav */}
-            <div className="hidden lg:flex items-center gap-1">
+            <div className="hidden items-center gap-1 lg:flex">
               {navLinks.map((link) => (
                 <MA
                   key={link.href}
                   href={link.href}
-                  className={`relative px-4 py-2 text-sm font-medium transition-colors rounded-lg ${
-                    activeSection === link.href.slice(1)
-                      ? 'text-cyan-300'
-                      : 'text-slate-300 hover:text-white'
+                  className={`relative rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
+                    activeSection === link.href.slice(1) ? 'text-cyan-300' : 'text-slate-300 hover:text-white'
                   }`}
                 >
                   {link.label}
                   {activeSection === link.href.slice(1) && (
                     <motion.span
                       layoutId="nav-underline"
-                      className="absolute left-3 right-3 -bottom-0.5 h-0.5 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full"
+                      className="absolute -bottom-0.5 left-3 right-3 h-0.5 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500"
                       transition={{ duration: 0.3, ease: easeOut }}
                     />
                   )}
@@ -88,71 +80,34 @@ export default function Navbar() {
               ))}
             </div>
 
-            {/* CTA + mobile toggle */}
             <div className="flex items-center gap-3">
-              <MA
-                href={`tel:${contactInfo.phone}`}
-                className="hidden sm:flex items-center gap-2 text-sm text-slate-300 hover:text-cyan-300 transition-colors"
-              >
-                <Phone className="w-4 h-4" />
+              <MA href={`tel:${contactInfo.phone}`} className="hidden items-center gap-2 text-sm text-slate-300 transition-colors hover:text-cyan-300 sm:flex">
+                <Phone className="h-4 w-4" />
                 <span className="font-medium">{contactInfo.phone}</span>
               </MA>
-              <MButton
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="hidden sm:block"
-              >
-                <a
-                  href="#book"
-                  className="relative px-5 py-2.5 rounded-lg bg-gradient-to-r from-cyan-400 to-blue-500 text-navy-950 text-sm font-semibold overflow-hidden group"
-                >
+              <MButton whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="hidden sm:block">
+                <a href="#book" className="group relative overflow-hidden rounded-lg bg-gradient-to-r from-cyan-400 to-blue-500 px-5 py-2.5 text-sm font-semibold text-navy-950">
                   <span className="relative z-10">Book a Repair</span>
-                  <div className="absolute inset-0 bg-gradient-to-r from-cyan-300 to-blue-400 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-cyan-300 to-blue-400 opacity-0 transition-opacity group-hover:opacity-100" />
                 </a>
               </MButton>
-              <button
-                onClick={() => setMenuOpen(!menuOpen)}
-                className="lg:hidden p-2 text-slate-200 hover:text-cyan-300 transition-colors"
-                aria-label="Toggle menu"
-              >
-                {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              <button onClick={() => setMenuOpen(!menuOpen)} className="p-2 text-slate-200 transition-colors hover:text-cyan-300 lg:hidden" aria-label="Toggle menu">
+                {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
               </button>
             </div>
           </div>
         </nav>
 
-        {/* Mobile menu */}
         <AnimatePresence>
           {menuOpen && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.3, ease: easeOut }}
-              className="lg:hidden overflow-hidden glass-strong border-t border-cyan-400/10"
-            >
-              <div className="px-4 py-4 space-y-1">
-                {navLinks.map((link, i) => (
-                  <motion.a
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMenuOpen(false)}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.05 }}
-                    className="block px-4 py-3 rounded-lg text-slate-300 hover:bg-cyan-400/10 hover:text-cyan-300 transition-colors font-medium"
-                  >
+            <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3, ease: easeOut }} className="overflow-hidden border-t border-cyan-400/10 glass-strong lg:hidden">
+              <div className="space-y-1 px-4 py-4">
+                {navLinks.map((link, index) => (
+                  <motion.a key={link.href} href={link.href} onClick={() => setMenuOpen(false)} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: index * 0.05 }} className="block rounded-lg px-4 py-3 font-medium text-slate-300 transition-colors hover:bg-cyan-400/10 hover:text-cyan-300">
                     {link.label}
                   </motion.a>
                 ))}
-                <motion.a
-                  href="#book"
-                  onClick={() => setMenuOpen(false)}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: navLinks.length * 0.05 }}
-                  className="block mt-3 px-4 py-3 rounded-lg bg-gradient-to-r from-cyan-400 to-blue-500 text-navy-950 text-center font-semibold"
-                >
+                <motion.a href="#book" onClick={() => setMenuOpen(false)} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: navLinks.length * 0.05 }} className="mt-3 block rounded-lg bg-gradient-to-r from-cyan-400 to-blue-500 px-4 py-3 text-center font-semibold text-navy-950">
                   Book a Repair
                 </motion.a>
               </div>

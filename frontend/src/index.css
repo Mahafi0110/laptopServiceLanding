@@ -26,7 +26,7 @@ html {
 
 body {
   background-color: var(--bg-base);
-  color: #24333b;
+  color: #0f172a;
   font-family: 'Inter', system-ui, sans-serif;
   overflow-x: hidden;
 }
@@ -105,13 +105,13 @@ body {
 .bg-navy-700 { background-color: #e4f1ec !important; }
 .bg-navy-600 { background-color: #d3e9e1 !important; }
 .bg-navy-500 { background-color: #afc5ba !important; }
-.text-white { color: #18323a !important; }
-.text-slate-200 { color: #30464e !important; }
-.text-slate-300 { color: #48616a !important; }
-.text-slate-400 { color: #61767d !important; }
-.text-slate-500 { color: #70858a !important; }
-.text-slate-600 { color: #82949a !important; }
-.text-navy-950 { color: #ffffff !important; }
+.text-white { color: #0f172a !important; }
+.text-slate-200,
+.text-slate-300,
+.text-slate-400,
+.text-slate-500,
+.text-slate-600 { color: #0f172a !important; }
+.text-navy-950 { color: #0f172a !important; }
 .border-slate-600 { border-color: #b4d0c5 !important; }
 
 /* Animated gradient border */
@@ -149,6 +149,52 @@ body {
 }
 .float-anim {
   animation: float 6s ease-in-out infinite;
+}
+
+@keyframes bloomCenter {
+  0% {
+    opacity: 0;
+    transform: scale(0.7) translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes bloomTopRight {
+  0% { opacity: 0; transform: translate(20px, -20px) scale(0.7); }
+  100% { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+
+@keyframes bloomBottomCorner {
+  0% { opacity: 0; transform: translate(-20px, 20px) scale(0.7); }
+  100% { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+
+@keyframes bounceGentle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-bloom-center {
+  animation: bloomCenter 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.animate-bloom-top-right {
+  animation: bloomTopRight 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+}
+
+.animate-bloom-bottom-corner {
+  animation: bloomBottomCorner 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both;
+}
+
+.animate-bounce-gentle {
+  animation: bounceGentle 3.5s ease-in-out infinite 1.2s;
 }
 
 /* Glow pulse */

@@ -7,6 +7,7 @@ interface SectionHeadingProps {
   highlight?: string;
   description?: string;
   align?: 'left' | 'center';
+  dark?: boolean;
 }
 
 export default function SectionHeading({
@@ -15,6 +16,7 @@ export default function SectionHeading({
   highlight,
   description,
   align = 'center',
+  dark = false,
 }: SectionHeadingProps) {
   return (
     <motion.div
@@ -32,21 +34,21 @@ export default function SectionHeading({
           }`}
         >
           <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-          <span className="text-xs font-semibold text-cyan-200 uppercase tracking-wider">
+          <span className={`text-xs font-semibold uppercase tracking-wider ${dark ? 'text-[#b8f3df]' : 'text-cyan-200'}`}>
             {badge}
           </span>
         </motion.div>
       )}
       <motion.h2
         variants={fadeUp}
-        className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-tight"
+        className={`text-3xl font-bold tracking-tight leading-tight sm:text-4xl lg:text-5xl ${dark ? 'text-[#f5fffc]' : 'text-white'}`}
       >
         {title} {highlight && <span className="gradient-text">{highlight}</span>}
       </motion.h2>
       {description && (
         <motion.p
           variants={fadeUp}
-          className="mt-4 text-base sm:text-lg text-slate-400 leading-relaxed"
+          className={`mt-4 text-base leading-relaxed sm:text-lg ${dark ? 'text-[#b8f3df]' : 'text-slate-400'}`}
         >
           {description}
         </motion.p>

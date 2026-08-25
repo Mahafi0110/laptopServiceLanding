@@ -1,92 +1,91 @@
-import {
-  ArrowRight,
-  Award,
-  CheckCircle2,
-  Cpu,
-  Laptop,
-  PhoneCall,
-  ShieldCheck,
-  Sparkles,
-  Zap,
-} from 'lucide-react';
+import { ArrowDown, ArrowRight, CheckCircle2, PhoneCall, ShieldCheck, Sparkles, Zap } from 'lucide-react';
 
 export default function Hero() {
   return (
-    <section id="hero" className="relative mt-3 flex min-h-[92vh] items-center overflow-hidden border-b border-slate-200 bg-[#F8FAFC] text-[#0f172a]">
-      <div className="pointer-events-none absolute right-10 top-10 h-96 w-96 rounded-full bg-orange-100/50 blur-3xl" />
-      <div className="pointer-events-none absolute bottom-10 right-1/4 h-80 w-80 rounded-full bg-blue-100/40 blur-3xl" />
-
-      <div className="relative mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
-          <div className="space-y-6 text-left lg:col-span-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-100 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-[#0f172a] shadow-sm">
-              <Sparkles className="h-3.5 w-3.5 text-orange-600" />
-              Advanced Laptop &amp; PC Workshop
+    <section id="hero" className="relative flex h-[90vh] items-start overflow-hidden bg-[#f3eadb] text-[#2b211b]">
+      <div className="absolute inset-0 z-0 overflow-hidden bg-[#f3eadb]">
+        <div className="brand-marquee absolute left-1/2 top-[30%] flex w-max -translate-y-1/2 items-center gap-10 whitespace-nowrap text-[#0891b2]/50 sm:gap-16">
+          {[0, 1].map((row) => (
+            <div key={row} className="flex items-center gap-10 sm:gap-16">
+              <span className="font-serif text-7xl font-bold tracking-[-0.08em] sm:text-9xl">Apple</span>
+              <span className="text-6xl font-black tracking-[-0.08em] sm:text-8xl">Lenovo</span>
+              <span className="text-7xl font-black lowercase tracking-[-0.12em] sm:text-9xl">acer</span>
+              <span className="text-6xl font-bold tracking-[-0.08em] sm:text-8xl">Dell</span>
+              <span className="font-serif text-7xl font-bold tracking-[-0.08em] sm:text-9xl">hp</span>
+              <span className="text-6xl font-black tracking-[-0.08em] sm:text-8xl">ASUS</span>
+              <span className="text-6xl font-black tracking-[-0.08em] sm:text-8xl">MSI</span>
             </div>
-
-            <h1 className="text-4xl font-black leading-[1.12] tracking-tight text-[#0f172a] sm:text-5xl lg:text-6xl">
-              Dead Machine or Slow PC? <br />
-              <span className="text-[#0f172a]">
-                Precision Repair in 60 Mins.
-              </span>
-            </h1>
-
-            <p className="max-w-xl text-base leading-relaxed text-[#0f172a] sm:text-lg">
-              We specialize in chip-level BGA soldering, liquid damage recovery, broken hinge fabrication, and instant Gen4 SSD speed boosts with OEM genuine parts.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <a href="#book" className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-7 py-3.5 text-sm font-bold text-[#0f172a] shadow-lg shadow-cyan-500/25 transition-all hover:-translate-y-0.5 sm:text-base">
-                <span className="relative z-10">Book Free Diagnosis</span>
-                <ArrowRight className="relative z-10 h-4 w-4" />
-                <span className="absolute inset-0 bg-gradient-to-r from-cyan-300 to-blue-400 opacity-0 transition-opacity group-hover:opacity-100" />
-              </a>
-              <a href="tel:+919876543210" className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-bold text-slate-800 shadow-sm transition-all hover:bg-slate-50 sm:text-base">
-                <PhoneCall className="h-4 w-4 text-orange-600" />
-                Call Technician
-              </a>
+          ))}
+        </div>
+        <div className="brand-marquee brand-marquee-reverse absolute left-1/2 top-[63%] flex w-max -translate-y-1/2 items-center gap-10 whitespace-nowrap text-[#0f172a]/30 sm:gap-16">
+          {[0, 1].map((row) => (
+            <div key={row} className="flex items-center gap-10 sm:gap-16">
+              <span className="text-6xl font-black tracking-[-0.08em] sm:text-8xl">ThinkPad</span>
+              <span className="font-serif text-7xl font-bold tracking-[-0.08em] sm:text-9xl">MacBook</span>
+              <span className="text-6xl font-black tracking-[-0.08em] sm:text-8xl">VivoBook</span>
+              <span className="text-7xl font-black tracking-[-0.12em] sm:text-9xl">Swift</span>
             </div>
-
-            <div className="grid grid-cols-2 gap-3 border-t border-slate-200 pt-4 text-xs font-semibold text-[#0f172a] sm:grid-cols-3">
-              <div className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" /><span>30-Min Fast Check</span></div>
-              <div className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 shrink-0 text-orange-600" /><span>90-Day Warranty</span></div>
-              <div className="flex items-center gap-2"><Zap className="h-4 w-4 shrink-0 text-blue-600" /><span>No Fix, No Fee</span></div>
+          ))}
+        </div>
+        <div className="brand-marquee absolute left-1/2 top-[47%] flex w-max -translate-y-1/2 items-center gap-8 whitespace-nowrap sm:gap-12">
+          {[0, 1].map((row) => (
+            <div key={row} className="flex items-center gap-8 sm:gap-12">
+              <img src="https://cdn.simpleicons.org/apple/6b21a8" alt="Apple" className="h-9 w-9 opacity-100 drop-shadow-[0_3px_5px_rgba(107,33,168,0.35)] sm:h-11 sm:w-11" />
+              <img src="https://cdn.simpleicons.org/lenovo/e2231a" alt="Lenovo" className="h-9 w-9 opacity-100 drop-shadow-[0_3px_5px_rgba(226,35,26,0.35)] sm:h-11 sm:w-11" />
+              <img src="https://cdn.simpleicons.org/acer/83b81a" alt="Acer" className="h-9 w-9 opacity-100 drop-shadow-[0_3px_5px_rgba(131,184,26,0.35)] sm:h-11 sm:w-11" />
+              <img src="https://cdn.simpleicons.org/dell/007db8" alt="Dell" className="h-9 w-9 opacity-100 drop-shadow-[0_3px_5px_rgba(0,125,184,0.35)] sm:h-11 sm:w-11" />
+              <img src="https://cdn.simpleicons.org/hp/0096d6" alt="HP" className="h-9 w-9 opacity-100 drop-shadow-[0_3px_5px_rgba(0,150,214,0.35)] sm:h-11 sm:w-11" />
+              <img src="https://cdn.simpleicons.org/asus/00539b" alt="ASUS" className="h-9 w-9 opacity-100 drop-shadow-[0_3px_5px_rgba(0,83,155,0.35)] sm:h-11 sm:w-11" />
+              <img src="https://cdn.simpleicons.org/msi/ff0000" alt="MSI" className="h-9 w-9 opacity-100 drop-shadow-[0_3px_5px_rgba(255,0,0,0.35)] sm:h-11 sm:w-11" />
             </div>
+          ))}
+        </div>
+      </div>
+      <div className="absolute inset-0 z-10 bg-[#f5ecdf]/35" />
+      <div className="absolute inset-y-0 left-0 z-10 w-full bg-gradient-to-r from-[#f5ecdf]/90 via-[#f5ecdf]/70 to-[#f5ecdf]/20 lg:w-[72%]" />
+      <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#2b211b]/25 via-transparent to-[#2b211b]/5" />
+      <div className="pointer-events-none absolute inset-0 z-10 opacity-[0.12] [background-image:radial-gradient(#a34f2d_1px,transparent_1px)] [background-size:26px_26px]" />
+
+      <div className="relative z-20 mx-auto w-full max-w-7xl px-5 pb-12 pt-28 sm:px-8 sm:pb-16 lg:-translate-x-8 lg:px-12 lg:pb-20">
+        <div className="max-w-3xl bg-[#f5ecdf]/70 px-4 py-6 sm:px-8 sm:py-8 lg:px-10 lg:py-10">
+          <div className="mb-6 inline-flex items-center gap-2.5 border-y border-cyan-600/35 py-2 text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-700">
+            <span className="h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_0_5px_rgba(34,211,238,0.16)]" />
+            Live repair workshop
           </div>
 
-          <div className="relative flex min-h-[500px] items-center justify-center sm:min-h-[560px] lg:col-span-6">
-            <div className="relative h-[460px] w-full max-w-lg sm:h-[500px]">
-              <div className="animate-bloom-center absolute inset-x-6 top-12 z-10 h-[290px] overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-2.5 shadow-2xl sm:inset-x-10 sm:top-14 sm:h-[310px]">
-                <div className="relative h-full w-full overflow-hidden rounded-2xl bg-slate-100">
-                  <img src="https://images.unsplash.com/photo-1588508065123-287b28e013da?auto=format&fit=crop&w=1000&q=80" alt="Laptop motherboard diagnostics under microscope" className="h-full w-full object-cover object-center" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
-                  <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[#ffffff]">
-                    <div><span className="block text-[10px] font-bold uppercase tracking-wider text-orange-400">Primary Facility</span><p className="text-xs font-bold sm:text-sm">Chip-Level Logic Board Soldering</p></div>
-                    <span className="rounded-md bg-white/20 px-2.5 py-1 text-[10px] font-bold backdrop-blur-md">BGA Rework</span>
-                  </div>
-                </div>
-              </div>
+          <h1 className="max-w-3xl font-serif text-4xl font-semibold leading-[0.98] tracking-tight text-[#0f172a] drop-shadow-[0_1px_0_rgba(255,255,255,0.55)] sm:text-6xl lg:text-[5rem]">
+            Your laptop deserves
+            <span className="block italic text-cyan-600">a second life.</span>
+          </h1>
+          <p className="mt-7 max-w-xl text-base leading-7 text-[#493a30] sm:text-lg">
+            Chip-level diagnosis, careful screen and hinge repair, and honest upgrades for the machines you rely on every day.
+          </p>
 
-              <div className="animate-bloom-top-right absolute -right-2 -top-3 z-20 h-36 w-48 overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-2 shadow-xl sm:-right-4 sm:h-40 sm:w-56">
-                <div className="relative h-full w-full overflow-hidden rounded-xl bg-slate-100">
-                  <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=600&q=80" alt="PC thermal paste repasting and performance tuning" className="h-full w-full object-cover" />
-                  <div className="absolute left-2 top-2 flex items-center gap-1 rounded-md bg-blue-600/90 px-2 py-0.5 text-[10px] font-bold text-[#ffffff] shadow-sm"><Zap className="h-3 w-3" /><span>Speed Boost</span></div>
-                </div>
-              </div>
-
-              <div className="animate-bloom-bottom-corner absolute -bottom-4 left-2 z-30 h-36 w-52 overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-2 shadow-2xl sm:left-4 sm:h-40 sm:w-60">
-                <div className="relative h-full w-full overflow-hidden rounded-xl bg-slate-100">
-                  <img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=600&q=80" alt="Laptop screen and hinge replacement" className="h-full w-full object-cover" />
-                  <div className="absolute bottom-2 left-2 flex items-center gap-1.5 rounded-lg bg-slate-900/90 px-2.5 py-1 text-[#ffffff] shadow-sm backdrop-blur-md"><Laptop className="h-3 w-3 text-orange-400" /><span className="text-[10px] font-bold">OEM Screen &amp; Hinges</span></div>
-                </div>
-              </div>
-
-              <div className="animate-bounce-gentle absolute -bottom-4 left-6 z-40 flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white/95 p-2.5 shadow-lg backdrop-blur-md">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-100 text-orange-600"><Award className="h-4 w-4" /></div>
-                <div className="text-left"><p className="text-[10px] font-bold uppercase text-slate-400">Quality Guarantee</p><p className="text-xs font-extrabold text-slate-900">100% Genuine Parts</p></div>
-              </div>
-            </div>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <a href="#book" className="group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 px-6 py-3.5 text-sm font-bold text-[#0f172a] shadow-xl shadow-cyan-500/25 transition-transform hover:-translate-y-0.5">
+              Book a free diagnosis
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </a>
+            <a href="tel:+919876543210" className="inline-flex items-center gap-2 rounded-full border border-[#493a30]/35 bg-[#fffaf3]/70 px-5 py-3.5 text-sm font-bold text-[#493a30] backdrop-blur-sm transition-colors hover:bg-[#fffaf3]">
+              <PhoneCall className="h-4 w-4 text-[#a34f2d]" />
+              Talk to a technician
+            </a>
           </div>
+
+          <div className="mt-12 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-[#493a30]/25 pt-5 text-xs font-semibold uppercase tracking-[0.12em] text-[#493a30]">
+            <span className="inline-flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-[#2f9e67]" /> 30-minute diagnosis</span>
+            <span className="inline-flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-[#a34f2d]" /> 90-day warranty</span>
+            <span className="inline-flex items-center gap-2"><Zap className="h-4 w-4 text-[#bb812e]" /> No fix, no fee</span>
+          </div>
+        </div>
+
+        <div className="absolute bottom-[90px] left-5 right-5 z-30 flex items-center justify-between text-xs font-bold uppercase tracking-[0.18em] text-[#493a30]/75 sm:bottom-[90px] sm:left-8 sm:right-8 lg:left-12 lg:right-12">
+          <a href="#services" className="inline-flex items-center gap-2 rounded-full border-2 border-cyan-500 bg-gradient-to-r from-cyan-400 to-blue-500 px-5 py-2.5 text-[11px] font-bold tracking-[0.12em] text-[#0f172a] shadow-lg shadow-cyan-500/30 transition-transform hover:-translate-y-0.5">
+            <Sparkles className="h-4 w-4" />
+            All Laptop Brands
+            <ArrowRight className="h-3.5 w-3.5" />
+          </a>
+          <a href="#services" aria-label="Scroll to services" className="hidden items-center gap-2 sm:inline-flex"><span>Explore services</span><ArrowDown className="h-4 w-4" /></a>
         </div>
       </div>
     </section>

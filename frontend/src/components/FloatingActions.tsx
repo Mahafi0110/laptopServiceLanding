@@ -5,7 +5,7 @@ import { contactInfo } from '@/lib/data';
 
 const actions = [
   { label: 'Book a repair', href: '#book', icon: CalendarDays, className: 'bg-teal-600 text-[#ffffff]' },
-  { label: 'Call TechFixPro', href: `tel:${contactInfo.phone}`, icon: Phone, className: 'bg-sky-600 text-[#ffffff]' },
+  { label: 'Call Vetri', href: `tel:${contactInfo.phone}`, icon: Phone, className: 'bg-sky-600 text-[#ffffff]' },
   { label: 'Message on WhatsApp', href: `https://wa.me/${contactInfo.whatsapp}`, icon: MessageCircle, className: 'bg-emerald-600 text-[#ffffff]' },
 ];
 

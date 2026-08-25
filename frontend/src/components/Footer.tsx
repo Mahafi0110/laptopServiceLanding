@@ -41,7 +41,7 @@ export default function Footer() {
                 <Cpu className="w-5 h-5 text-navy-950" strokeWidth={2.5} />
               </div>
               <span className="text-lg font-bold text-[#f5fffc] tracking-tight">
-                TechFix<span className="text-teal-300">Pro</span>
+                Vetri
               </span>
             </div>
             <p className="text-sm text-[#b8f3df] leading-relaxed mb-5">
@@ -137,7 +137,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="mt-12 pt-8 border-t border-cyan-400/10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-[#a9c8c0]">
-            &copy; {new Date().getFullYear()} TechFixPro. All rights reserved.
+            &copy; {new Date().getFullYear()} Vetri. All rights reserved.
           </p>
           <motion.a
             href="#hero"

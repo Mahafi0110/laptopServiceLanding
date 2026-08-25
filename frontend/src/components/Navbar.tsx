@@ -55,7 +55,7 @@ export default function Navbar() {
                 </div>
               </div>
               <span className="text-lg font-bold tracking-tight text-white">
-                TechFix<span className="text-cyan-400">Pro</span>
+                Vetri
               </span>
             </MA>
 

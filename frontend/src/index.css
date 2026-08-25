@@ -151,6 +151,20 @@ body {
   animation: float 6s ease-in-out infinite;
 }
 
+@keyframes brand-marquee {
+  from { transform: translateX(-50%) translateY(-50%); }
+  to { transform: translateX(0) translateY(-50%); }
+}
+
+.brand-marquee {
+  animation: brand-marquee 32s linear infinite;
+}
+
+.brand-marquee-reverse {
+  animation-direction: reverse;
+  animation-duration: 38s;
+}
+
 @keyframes bloomCenter {
   0% {
     opacity: 0;
